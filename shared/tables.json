@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "time-machine",
+    "name": "Time Machine",
+    "launchName": "Time Machine",
+    "variant": "classic",
+    "steamUrl": "https://store.steampowered.com/app/444930/Zaccaria_Pinball/",
+    "free": true
+  },
+  {
+    "slug": "time-machine-deluxe",
+    "name": "Time Machine Deluxe",
+    "launchName": "Time Machine Deluxe",
+    "variant": "deluxe",
+    "steamUrl": "https://store.steampowered.com/app/3776470/Zaccaria_Pinball_Time_Machine_Deluxe_Pinball_Table/",
+    "free": false
+  },
+  {
+    "slug": "farfalla-deluxe",
+    "name": "Farfalla Deluxe",
+    "launchName": "Farfalla Deluxe",
+    "variant": "deluxe",
+    "steamUrl": "https://store.steampowered.com/app/1597540/Zaccaria_Pinball_Farfalla_Deluxe_Pinball_Table/",
+    "free": false
+  }
+]

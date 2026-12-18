@@ -1,0 +1,87 @@
+<Window x:Class="ZaccariaClube.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Zaccaria Club" Width="795" Height="590" MinWidth="585" MinHeight="510"
+ WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
+ Background="#F8F5EF" Foreground="#261C1B">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="13,8"/>
+   <Setter Property="Background" Value="#FFFDF9"/>
+   <Setter Property="BorderBrush" Value="#D9C8BE"/>
+   <Setter Property="Foreground" Value="#44252C"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="MinHeight" Value="36"/>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#79283B"/>
+   <Setter Property="BorderBrush" Value="#79283B"/>
+   <Setter Property="Foreground" Value="#FFFFFF"/>
+   <Style.Triggers>
+    <Trigger Property="IsMouseOver" Value="True">
+     <Setter Property="Foreground" Value="#44252C"/>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="26">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+   <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <Border Grid.Row="0" Background="#702739" CornerRadius="10" Padding="19,15" Margin="0,0,0,17">
+   <DockPanel LastChildFill="True">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+     <ComboBox x:Name="LanguagePicker" AutomationProperties.Name="Language" SelectionChanged="ChangeLanguage"
+      Padding="8,6" VerticalAlignment="Center" Margin="0,0,8,0">
+      <ComboBoxItem Content="English" Tag="en"/>
+      <ComboBoxItem Content="Português" Tag="pt-BR"/>
+     </ComboBox>
+     <Button x:Name="OpenSiteButton" Content="Open website" Click="OpenSite"/>
+    </StackPanel>
+    <StackPanel>
+     <TextBlock x:Name="BrandText" Text="Zaccaria Club" FontFamily="Georgia" FontWeight="Bold" FontSize="29" Foreground="#FFF4E7"/>
+     <TextBlock x:Name="SubtitleText" Text="Launcher for Zaccaria Pinball" Foreground="#F0D9D9"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid x:Name="AccountControls" Grid.Row="1" Margin="0,0,0,8">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Grid.Column="0">
+    <TextBlock x:Name="AccountText" Text="Steam account not linked yet" FontWeight="SemiBold"/>
+    <TextBox x:Name="OriginField" AutomationProperties.Name="Website address" Padding="6" Margin="0,5,12,0" ToolTip="Website address"/>
+   </StackPanel>
+   <Button Grid.Column="1" x:Name="AccountButton" Click="ChangeAccount" Content="Link Steam" VerticalAlignment="Center"/>
+  </Grid>
+  <Border x:Name="CodePanel" Grid.Row="2" BorderBrush="#DBC3CA" Background="#F7E8EB" BorderThickness="1"
+   Padding="10" Margin="0,0,0,9" Visibility="Collapsed">
+   <StackPanel Orientation="Horizontal">
+    <TextBlock x:Name="CodeLabel" Text="Code to enter in your browser" VerticalAlignment="Center" Margin="0,0,12,0"/>
+    <TextBox x:Name="CodeText" AutomationProperties.Name="Launcher code" IsReadOnly="True" FontFamily="Consolas" FontWeight="Bold" Padding="4"/>
+   </StackPanel>
+  </Border>
+  <DockPanel Grid.Row="3" Margin="0,4,0,9" LastChildFill="True">
+   <CheckBox DockPanel.Dock="Right" x:Name="FavoritesOnly" Content="Favorites only" VerticalAlignment="Center" Click="Filter" Margin="13,0,0,0"/>
+   <TextBox x:Name="SearchField" Padding="7" AutomationProperties.Name="Search tables"
+    ToolTip="Search by name or variant" TextChanged="Filter"/>
+  </DockPanel>
+  <ListBox x:Name="TableList" Grid.Row="4" AutomationProperties.Name="Tables" Background="#FFFDF9" BorderBrush="#DDCEC5"
+   ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="SelectionChanged" MouseDoubleClick="Play">
+   <ListBox.ItemTemplate>
+    <DataTemplate>
+     <StackPanel Margin="9,7">
+      <TextBlock Text="{Binding Table.Name}" FontWeight="Bold"/>
+      <TextBlock Text="{Binding Description}" FontSize="12" Foreground="#654E4C"/>
+     </StackPanel>
+    </DataTemplate>
+   </ListBox.ItemTemplate>
+  </ListBox>
+  <Grid Grid.Row="5" Margin="0,13,0,0">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <TextBlock x:Name="StatusText" AutomationProperties.LiveSetting="Polite" Grid.Column="0" TextWrapping="Wrap"
+    VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#654E4C"/>
+   <Button Grid.Column="1" x:Name="FavoriteButton" Content="Favorite" Click="Favorite" Margin="0,0,8,0"/>
+   <Button Grid.Column="2" x:Name="PlayButton" Style="{StaticResource Primary}" Content="Play" Click="Play" MinWidth="94"/>
+  </Grid>
+ </Grid>
+</Window>
