@@ -58,9 +58,9 @@ try {
   const publicPage = await publicContext.newPage();
   await publicPage.goto(origin);
   assert.equal(await publicPage.locator("html").getAttribute("lang"), "en");
-  await publicPage.getByRole("heading", { name: "Activity" }).waitFor();
+  await publicPage.getByRole("heading", { name: "Activity", exact: true }).waitFor();
   await publicPage.getByRole("combobox", { name: "Language" }).selectOption("pt-BR");
-  await publicPage.getByRole("heading", { name: "Atividade" }).waitFor();
+  await publicPage.getByRole("heading", { name: "Atividade", exact: true }).waitFor();
   assert.equal(await publicPage.locator("html").getAttribute("lang"), "pt-BR");
   await publicPage.goto(`${origin}${tablePath}`);
   await publicPage.getByText("Clássica · Gratuita", { exact: true }).waitFor();
